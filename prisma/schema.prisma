@@ -1,0 +1,189 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  image         String?
+   // BASIC INFO
+  age           Int?
+  gender        Gender?
+  location      String?
+  hometown      String?
+
+  // LIFESTYLE SECTION
+  height        Int?             // cm
+  exercise      ExerciseLevel?
+  educationLevel EducationLevel?
+  work          String?
+  drinking      Drinking?
+  smoking       Smoking?
+  lookingFor    LookingFor?
+  religion      Religion?
+  starSign      StarSign?
+  languages     String[]         // up to user
+
+  // INTERESTS
+  interests     String[]         // choose 5–10
+
+  // QUALITIES (up to 3)
+  qualities     String[]
+
+  // PROMPTS (Hinge-style)
+  prompts       Prompt[]
+
+  // BIO
+  bio           String?
+
+  // PHOTOS
+  photos        Photo[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  emailVerified Boolean   @default(false)
+  sessions      Session[]
+  accounts      Account[]
+  @@map("user")
+}
+
+// PROMPT MODEL (Hinge style Q&A)
+model Prompt {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+}
+model Photo {
+  id     String @id @default(cuid())
+  url    String
+  order  Int? 
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+  @@map("Photo")
+}
+
+// ENUMS — clean filtering, powerful for queries
+enum Gender {
+  MALE
+  FEMALE
+  NON_BINARY
+}
+
+enum ExerciseLevel {
+  NEVER
+  SOMETIMES
+  OFTEN
+  DAILY
+}
+
+enum EducationLevel {
+  HIGH_SCHOOL
+  BACHELORS
+  MASTERS
+  PHD
+  OTHER
+}
+
+enum Drinking {
+  NO
+  SOMETIMES
+  SOCIALLY
+  OFTEN
+}
+
+enum Smoking {
+  NO
+  OCCASIONALLY
+  YES
+}
+
+enum LookingFor {
+  FRIENDSHIP
+  CASUAL
+  RELATIONSHIP
+  LONG_TERM
+  MARRIAGE
+}
+
+enum Religion {
+  HINDU
+  MUSLIM
+  CHRISTIAN
+  SIKH
+  BUDDHIST
+  JAIN
+  SPIRITUAL
+  ATHEIST
+  OTHER
+}
+
+enum StarSign {
+  ARIES
+  TAURUS
+  GEMINI
+  CANCER
+  LEO
+  VIRGO
+  LIBRA
+  SCORPIO
+  SAGITTARIUS
+  CAPRICORN
+  AQUARIUS
+  PISCES
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}

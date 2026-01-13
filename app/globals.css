@@ -24,3 +24,15 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+.profile-pic {
+  /* This creates the circular shape */
+  border-radius: 50%;
+  
+  /* These properties ensure the image covers the circle without stretching */
+  object-fit: cover;
+  object-position: center; /* Centers the focus of the image */
+  
+  /* Optional: Add a border */
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #ddd;
+}
