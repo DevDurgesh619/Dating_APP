@@ -50,6 +50,14 @@ model User {
   emailVerified Boolean   @default(false)
   sessions      Session[]
   accounts      Account[]
+  sentLikes     Likes[]   @relation("sentLikes")
+  recivedLikes  Likes[]   @relation("recivedLikes")
+  RejectFrom    Reject[]  @relation("RejectFrom")
+  RejectTo      Reject[]  @relation("RejectTo")
+  user1Match    Match[]   @relation("u1Match")
+  user2Match    Match[]   @relation("u2Match")
+  u1Match       Chat []   @relation("user1Match")
+  u2Match       Chat []   @relation("user2Match")
   @@map("user")
 }
 
@@ -61,6 +69,27 @@ model Prompt {
   user      User     @relation(fields: [userId], references: [id])
   userId    String
 }
+model Likes {
+  id              String @id @default(cuid())
+  fromUserId      String
+  toUserId        String
+  fromUser        User   @relation("sentLikes",fields: [fromUserId],references: [id])
+  toUser          User   @relation("recivedLikes",fields: [toUserId],references: [id])
+  @@unique([fromUserId,toUserId])
+}
+model Reject {
+  id          String   @id @default(cuid())
+  RejectFromId  String
+  RejectToId    String
+
+  fromUser    User @relation("RejectFrom", fields: [RejectFromId], references: [id])
+  toUser      User @relation("RejectTo", fields: [RejectToId], references: [id])
+
+  createdAt   DateTime @default(now())
+
+  @@unique([RejectFromId, RejectToId])
+}
+
 model Photo {
   id     String @id @default(cuid())
   url    String
@@ -69,7 +98,33 @@ model Photo {
   user   User   @relation(fields: [userId], references: [id])
   @@map("Photo")
 }
-
+model Match {
+  id            String  @id @default(cuid())
+  user1Id       String  
+  user2Id       String  
+  user1Match    User    @relation("u1Match",fields: [user1Id],references: [id])
+  user2Match    User    @relation("u2Match",fields: [user2Id],references: [id])
+  @@unique([user1Id,user2Id])
+  
+}
+model Chat {
+  id      String  @id @default(cuid())
+  user1Id   String
+  user2Id   String
+  createdAt   DateTime @default(now())
+  messages  Message[]
+  user1    User   @relation("user1Match",fields: [user1Id],references: [id])
+  user2    User   @relation("user2Match",fields: [user2Id],references: [id])
+  @@unique([user1Id,user2Id])
+}
+model Message{
+  id        String  @id   @default(cuid())
+  sendFrom  String
+  chatId    String
+  text      String
+  createdAt   DateTime @default(now())
+  chat      Chat    @relation(fields: [chatId],references: [id])
+}
 // ENUMS — clean filtering, powerful for queries
 enum Gender {
   MALE

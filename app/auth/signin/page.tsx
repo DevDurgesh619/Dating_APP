@@ -28,7 +28,7 @@ export default function SignInPage() {
     }
 
     // User is now authenticated
-    router.push("/dashboard");
+    router.push("/profile");
   }
 
   return (

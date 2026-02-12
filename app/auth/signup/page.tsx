@@ -29,7 +29,7 @@ export default function SignUpPage() {
     }
 
     alert("Account created!");
-    router.push("/onboarding-1")
+    router.push("/profile")
   }
 
   return (

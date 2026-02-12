@@ -7,13 +7,15 @@ export async function GET(req:NextRequest){
 
         const {searchParams} = new URL(req.url)
         const gender = searchParams.get("gender");
+        console.log("Gender is ",gender)
         const religionParam = searchParams.get("religion");
-        let searchGender =" ";
+        let searchGender ;
         if(gender ==="MALE") {
             searchGender = "FEMALE"
         }else if(gender==="FEMALE"){
             searchGender==="MALE"
         }
+        
         const topUsers = await prisma.user.findMany({
             include:{
                 photos:true 

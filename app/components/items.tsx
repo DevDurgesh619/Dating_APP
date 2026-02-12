@@ -13,7 +13,7 @@ import {
   CircleDot,
 } from "lucide-react";
 import PlusIcon from "../icons/plus";
-import { ChatItem, DiscoverItem, LogoutItem, MatchItem, ProfileItem, SettingItem } from "./itemsComp";
+import { ChatItem, DiscoverItem, LogoutItem, MatchItem, People, ProfileItem, SettingItem } from "./itemsComp";
 import {
   Smile,
   HeartHandshake,
@@ -36,6 +36,7 @@ import {
 export const Items = [
   { component: <ProfileItem/>, hideOnMobile: false ,href: "/profile"},
   { component: <DiscoverItem/>, hideOnMobile: false ,href: "/discover"},
+  {component: <People/>,hidenOnMobile: false, href: "/people" },
   { component: <ChatItem/>, hideOnMobile: false ,href: "/chat"},
   { component: <MatchItem/>, hideOnMobile: false,href: "/match" },
   { component: <SettingItem/>, hideOnMobile: true ,href: "/setting"},

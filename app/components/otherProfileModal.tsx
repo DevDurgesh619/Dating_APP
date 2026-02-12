@@ -29,9 +29,11 @@ export function OtherProfileModal({ model, onClose, user, prompts, Photos }: any
       </div>
 
       {/* IMAGE SECTION (fixed height) */}
-      <div className="relative h-full w-full flex items-center justify-center">
+     
+
+      <div className="relative h-full w-full flex items-center justify-center ">
         <img
-          src={Photos[0]?.url}
+          src={Photos[0]?.url|| "https://pub-b00d7fa077ac471aad5c8064111866bf.r2.dev/user-YHSniSWDLZFI1GUKC1qZ5Czpuu4DKmYT-1765718551591.png"}
           alt="profile"
           className="h-full w-[95%] object-cover rounded-2xl"
         />
@@ -50,6 +52,7 @@ export function OtherProfileModal({ model, onClose, user, prompts, Photos }: any
           <span>{user?.work || "Work"}</span>
         </div>
       </div>
+     
 
       {/* SCROLLABLE CONTENT */}
     <div className="flex-1  p-4 space-y-6">

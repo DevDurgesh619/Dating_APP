@@ -10,6 +10,15 @@ type UserState = {
   selectedUser: any | null
   setSelectedUser: (user: any | null) => void
 }
+type UserIndex = {
+  userIndex: number | null
+  setUserIndex: (user: any | null) => void
+}
+
+export const useUserIndexStore = create<UserIndex>((set) => ({
+  userIndex: 0,
+  setUserIndex: (user) => set({ userIndex: user +1 }),
+}))
 
 export const useUserStore = create<UserState>((set) => ({
   selectedUser: null,

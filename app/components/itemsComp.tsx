@@ -1,3 +1,4 @@
+import { Users } from "lucide-react"
 import ChatIcon from "../icons/chat"
 import DiscoverIcon from "../icons/discover"
 import HeartIcon from "../icons/heart"
@@ -50,7 +51,14 @@ export function DiscoverItem() {
         </div>
     );
 }
-
+export function People(){
+    return (
+        <div className={SameForAll}>
+            <Users/>
+            <span className={hiddenClass}>People</span>
+        </div>
+    )
+}
 export function LogoutItem() {
     return (
         <div className="items-center gap-3 w-full hidden sm:flex ">

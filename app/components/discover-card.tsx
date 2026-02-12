@@ -10,6 +10,8 @@ export function DiscoverCard({name,age,common,url,}:DISCOVER_CARD_TYPE){
     console.log(url)
     return(             
             <div className="w-48 h-[225px] border-sky-200 drop-shadow-lg bg-sky-100 rounded-lg flex justify-center  pt-2">
+                <div>
+
                 <div className="relative">
                     <img
                     
@@ -28,6 +30,7 @@ export function DiscoverCard({name,age,common,url,}:DISCOVER_CARD_TYPE){
                     <div className="absolute bottom-14 left-4 bg-black/70 text-white text-xs px-3 py-1 rounded-full ">
                     {common}
                     </div>
+                </div>
                 </div>
             </div>      
                 
